@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { products } from './data/products.js'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
+import SearchFilterBar from './components/SearchFilterBar.jsx'
 import ProductList from './components/ProductList.jsx'
 // À activer quand la Pull Request du membre est fusionnée :
 // import SearchFilterBar from './components/SearchFilterBar.jsx'
@@ -63,7 +64,7 @@ function App() {
         favoritesCount={favorites.length}
       />
 
-      {/* MEMBRE 2
+ {/* membere 2 ====> */}     
       <SearchFilterBar
         categories={categories}
         searchTerm={searchTerm}
@@ -76,7 +77,8 @@ function App() {
         onToggleFavorites={() => setOnlyFavorites(!onlyFavorites)}
         onResetFilters={handleResetFilters}
       />
-      FIN MEMBRE 2 */}
+  {/* =======================================>*/}
+     
 
       <main className="catalog-layout">
         <ProductList
