@@ -1,121 +1,120 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { products } from './data/products.js'
+import Header from './components/Header.jsx'
+import Footer from './components/Footer.jsx'
+// À activer quand la Pull Request du membre est fusionnée :
+// import SearchFilterBar from './components/SearchFilterBar.jsx'
+// import ProductList from './components/ProductList.jsx'
+// import ProductDetail from './components/ProductDetail.jsx'
+
+// 'Tous' + les catégories des produits, sans doublons
+const categories = ['Tous', ...new Set(products.map((product) => product.category))]
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Les états : ce que l'utilisateur a choisi
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('Tous')
+  const [onlyAvailable, setOnlyAvailable] = useState(false)
+  const [onlyFavorites, setOnlyFavorites] = useState(false)
+  const [selectedProduct, setSelectedProduct] = useState(null)
+  const [favorites, setFavorites] = useState([])
+
+  // Le filtre : on garde un produit seulement si les 4 conditions sont vraies
+  const visibleProducts = products.filter((product) => {
+    const search = searchTerm.trim().toLowerCase()
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(search) ||
+      product.description.toLowerCase().includes(search) ||
+      product.origin.toLowerCase().includes(search)
+
+    const matchesCategory =
+      selectedCategory === 'Tous' || product.category === selectedCategory
+
+    const matchesStock = !onlyAvailable || product.stock > 0
+
+    const matchesFavorites = !onlyFavorites || favorites.includes(product.id)
+
+    return matchesSearch && matchesCategory && matchesStock && matchesFavorites
+  })
+
+  // Ajoute le produit aux favoris, ou le retire s'il y est déjà
+  function handleToggleFavorite(productId) {
+    if (favorites.includes(productId)) {
+      setFavorites(favorites.filter((id) => id !== productId))
+    } else {
+      setFavorites([...favorites, productId])
+    }
+  }
+
+  // Remet tous les filtres à zéro (les favoris restent)
+  function handleResetFilters() {
+    setSearchTerm('')
+    setSelectedCategory('Tous')
+    setOnlyAvailable(false)
+    setOnlyFavorites(false)
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app">
+      <Header
+        totalProducts={products.length}
+        visibleCount={visibleProducts.length}
+        favoritesCount={favorites.length}
+      />
 
-      <div className="ticks"></div>
+      {/* MEMBRE 2
+      <SearchFilterBar
+        categories={categories}
+        searchTerm={searchTerm}
+        onSearchChange={setSearchTerm}
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+        onlyAvailable={onlyAvailable}
+        onToggleAvailable={() => setOnlyAvailable(!onlyAvailable)}
+        onlyFavorites={onlyFavorites}
+        onToggleFavorites={() => setOnlyFavorites(!onlyFavorites)}
+        onResetFilters={handleResetFilters}
+      />
+      FIN MEMBRE 2 */}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <main className="catalog-layout">
+        {/* MEMBRE 3
+        <ProductList
+          products={visibleProducts}
+          favorites={favorites}
+          selectedProductId={selectedProduct ? selectedProduct.id : null}
+          onSelectProduct={setSelectedProduct}
+          onToggleFavorite={handleToggleFavorite}
+          onResetFilters={handleResetFilters}
+        />
+        FIN MEMBRE 3 */}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        {/* Liste provisoire : à supprimer quand ProductList est prêt */}
+        <ul>
+          {visibleProducts.map((product) => (
+            <li key={product.id}>
+              {product.name}{' '}
+              <button onClick={() => handleToggleFavorite(product.id)}>
+                {favorites.includes(product.id) ? 'Retirer' : 'Favori'}
+              </button>
+            </li>
+          ))}
+        </ul>
+        {/* Fin de la liste provisoire */}
+
+        {/* MEMBRE 4
+        <ProductDetail
+          product={selectedProduct}
+          isFavorite={selectedProduct ? favorites.includes(selectedProduct.id) : false}
+          onToggleFavorite={handleToggleFavorite}
+          onClose={() => setSelectedProduct(null)}
+        />
+        FIN MEMBRE 4 */}
+      </main>
+
+      <Footer totalCount={products.length} />
+    </div>
   )
 }
 
