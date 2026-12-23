@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { products } from './data/products.js'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
+import SearchFilterBar from './components/SearchFilterBar.jsx'
+import ProductList from './components/ProductList.jsx'
 // À activer quand la Pull Request du membre est fusionnée :
 // import SearchFilterBar from './components/SearchFilterBar.jsx'
-// import ProductList from './components/ProductList.jsx'
 // import ProductDetail from './components/ProductDetail.jsx'
 
 // 'Tous' + les catégories des produits, sans doublons
@@ -63,7 +64,7 @@ function App() {
         favoritesCount={favorites.length}
       />
 
-      {/* MEMBRE 2
+ {/* membere 2 ====> */}     
       <SearchFilterBar
         categories={categories}
         searchTerm={searchTerm}
@@ -76,32 +77,18 @@ function App() {
         onToggleFavorites={() => setOnlyFavorites(!onlyFavorites)}
         onResetFilters={handleResetFilters}
       />
-      FIN MEMBRE 2 */}
+  {/* =======================================>*/}
+     
 
       <main className="catalog-layout">
-        {/* MEMBRE 3
         <ProductList
           products={visibleProducts}
           favorites={favorites}
           selectedProductId={selectedProduct ? selectedProduct.id : null}
-          onSelectProduct={setSelectedProduct}
+          onSelectProduct={(id) => setSelectedProduct(products.find((p) => p.id === id))}
           onToggleFavorite={handleToggleFavorite}
           onResetFilters={handleResetFilters}
         />
-        FIN MEMBRE 3 */}
-
-        {/* Liste provisoire : à supprimer quand ProductList est prêt */}
-        <ul>
-          {visibleProducts.map((product) => (
-            <li key={product.id}>
-              {product.name}{' '}
-              <button onClick={() => handleToggleFavorite(product.id)}>
-                {favorites.includes(product.id) ? 'Retirer' : 'Favori'}
-              </button>
-            </li>
-          ))}
-        </ul>
-        {/* Fin de la liste provisoire */}
 
         {/* MEMBRE 4
         <ProductDetail
