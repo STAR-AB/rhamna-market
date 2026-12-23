@@ -1,4 +1,4 @@
-function Header({ totalProducts, visibleCount, favoritesCount }) {
+function Header({ totalProducts, visibleCount, favoritesCount, cartCount, onToggleCart }) {
   return (
     <header className="header">
       <div>
@@ -13,6 +13,14 @@ function Header({ totalProducts, visibleCount, favoritesCount }) {
         <span className="badge badge-favorites">
           {favoritesCount} {favoritesCount > 1 ? 'favoris' : 'favori'}
         </span>
+        <button
+          type="button"
+          className="badge"
+          style={{ border: 'none', cursor: 'pointer', font: 'inherit' }}
+          onClick={onToggleCart}
+        >
+          Panier : {cartCount}
+        </button>
       </div>
     </header>
   )

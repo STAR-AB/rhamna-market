@@ -73,3 +73,19 @@
   font-weight: 600;
   font-size: 0.88rem;
 }
+
+.buyBtn {
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: #a3502f;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.buyBtn:disabled {
+  background: #d1d5db;
+  color: #6b7280;
+  cursor: not-allowed;
+}
