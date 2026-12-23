@@ -7,6 +7,7 @@ function ProductList({
   onSelectProduct,
   onToggleFavorite,
   onResetFilters,
+  onAddToCart,
 }) {
   if (products.length === 0) {
     return (
@@ -29,6 +30,7 @@ function ProductList({
           isSelected={selectedProductId === product.id}
           onSelectProduct={onSelectProduct}
           onToggleFavorite={onToggleFavorite}
+          onAddToCart={onAddToCart}
         />
       ))}
     </section>
