@@ -43,29 +43,71 @@ function App() {
     return matchesSearch && matchesCategory && matchesStock && matchesFavorites
   })
 
-  // Les articles du panier avec toutes les infos du produit
-  const cartItems = cart.map((item) => ({
-    ...products.find((p) => p.id === item.id),
-    quantity: item.quantity,
-  }))
-  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0)
-  const cartTotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  // ===== 1. The cart items =====
+  // "cart" only remembers the id and the quantity, like { id: 1, quantity: 2 }.
+  // Here we build a new list with the name and the price too.
+  const cartItems = [] // start with an empty list
 
-  // Ajoute le produit au panier, sans dépasser le stock
-  function handleAddToCart(productId) {
-    const product = products.find((p) => p.id === productId)
-    if (!product || product.stock === 0) return
+  for (const item of cart) { // go through each item in the cart, one by one
+    // find the full product that has the same id
+    const product = products.find((p) => p.id === item.id)
 
-    setCart((prevCart) => {
-      const existing = prevCart.find((item) => item.id === productId)
-      if (!existing) return [...prevCart, { id: productId, quantity: 1 }]
-
-      return prevCart.map((item) =>
-        item.id === productId
-          ? { ...item, quantity: Math.min(item.quantity + 1, product.stock) }
-          : item
-      )
+    // add a new object to the list, with everything we need to show
+    cartItems.push({
+      id: item.id,
+      name: product.name,
+      price: product.price,
+      quantity: item.quantity,
     })
+  }
+
+  // ===== 2. The counter and the total =====
+  let cartCount = 0 // how many items, starts at 0
+  let cartTotal = 0 // the total price, starts at 0
+
+  for (const item of cartItems) { // go through each item
+    cartCount = cartCount + item.quantity // add its quantity to the counter
+    cartTotal = cartTotal + item.price * item.quantity // add price × quantity to the total
+  }
+
+  // ===== 3. Add a product to the cart =====
+  // This runs when the user clicks "Acheter".
+  function handleAddToCart(productId) {
+    // find the product the user clicked on
+    const product = products.find((p) => p.id === productId)
+
+    // if there is no stock, stop here and do nothing
+    if (product.stock === 0) {
+      return
+    }
+
+    const newCart = [] // the new cart we are going to build
+    let found = false // becomes true if the product is already in the cart
+
+    for (const item of cart) { // go through each item in the old cart
+      if (item.id === productId) { // this is the product the user clicked
+        found = true
+
+        if (item.quantity < product.stock) {
+          // still some stock: add 1 to the quantity
+          newCart.push({ id: item.id, quantity: item.quantity + 1 })
+        } else {
+          // no more stock: keep the same quantity
+          newCart.push(item)
+        }
+      } else {
+        // another product: copy it without changes
+        newCart.push(item)
+      }
+    }
+
+    // the product was not in the cart yet: add it with quantity 1
+    if (!found) {
+      newCart.push({ id: productId, quantity: 1 })
+    }
+
+    // save the new cart, and React updates the page
+    setCart(newCart)
   }
 
   // Retire le produit du panier (toute la ligne)
