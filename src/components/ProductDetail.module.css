@@ -1,0 +1,18 @@
+.detail {
+  border: 2px solid #ddd;
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  margin-top: 20px;
+}
+.detail button {
+  margin-right: 10px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+.empty {
+  color: gray;
+  text-align: center;
+}
