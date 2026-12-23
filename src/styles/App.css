@@ -30,6 +30,12 @@ button:hover {
   border-color: #a4502e;
 }
 
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #e3a88d;
+  outline-offset: 1px;
+}
+
 /* Mise en page centrée */
 .app {
   max-width: 1200px;
@@ -100,6 +106,38 @@ button:hover {
   border-radius: 8px;
 }
 
+/* Boutons de catégories */
+.filters-bar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.filters-bar > div button {
+  border-radius: 20px;
+}
+
+/* Cases à cocher */
+.filters-bar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.filters-bar input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #a4502e;
+}
+
+/* Bouton Réinitialiser à droite */
+.filters-bar > button {
+  margin-left: auto;
+}
+
 /* Liste à gauche, fiche détail à droite */
 .catalog-layout {
   display: grid;
@@ -118,6 +156,19 @@ button:hover {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 16px;
+}
+
+/* Message quand aucun produit ne correspond (ProductList) */
+.empty-state {
+  padding: 40px 20px;
+  border: 1px solid #e8ddcd;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0 0 16px;
 }
 
 /* Pied de page */
