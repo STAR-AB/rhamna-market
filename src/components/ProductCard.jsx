@@ -25,6 +25,7 @@ function ProductCard({
   isSelected,
   onSelectProduct,
   onToggleFavorite,
+  onAddToCart,
 }) {
   const stockBadge = getStockBadge(product.stock);
 
@@ -81,6 +82,18 @@ function ProductCard({
           {isFavorite ? "★ Favori" : "☆ Favori"}
         </button>
       </div>
+
+      <button
+        type="button"
+        className={styles.buyBtn}
+        disabled={product.stock === 0}
+        onClick={(e) => {
+          e.stopPropagation();
+          onAddToCart(product.id);
+        }}
+      >
+        Acheter
+      </button>
     </article>
   );
 }
