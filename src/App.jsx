@@ -4,6 +4,7 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import SearchFilterBar from './components/SearchFilterBar.jsx'
 import ProductList from './components/ProductList.jsx'
+import ProductDetail from './components/ProductDetail.jsx'
 // À activer quand la Pull Request du membre est fusionnée :
 // import SearchFilterBar from './components/SearchFilterBar.jsx'
 // import ProductDetail from './components/ProductDetail.jsx'
@@ -90,14 +91,14 @@ function App() {
           onResetFilters={handleResetFilters}
         />
 
-        {/* MEMBRE 4
+        
         <ProductDetail
           product={selectedProduct}
           isFavorite={selectedProduct ? favorites.includes(selectedProduct.id) : false}
           onToggleFavorite={handleToggleFavorite}
           onClose={() => setSelectedProduct(null)}
         />
-        FIN MEMBRE 4 */}
+        
       </main>
 
       <Footer totalCount={products.length} />
